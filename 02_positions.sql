@@ -1,0 +1,15 @@
+INSERT INTO `positions` (`id_position`, `position_name`, `position_code`) VALUES (1, 'Goalkeeper', 'GK');
+INSERT INTO `positions` (`id_position`, `position_name`, `position_code`) VALUES (2, 'Centre-back', 'CB');
+INSERT INTO `positions` (`id_position`, `position_name`, `position_code`) VALUES (3, 'Left-Back', 'LB');
+INSERT INTO `positions` (`id_position`, `position_name`, `position_code`) VALUES (4, 'Right-Back', 'RB');
+INSERT INTO `positions` (`id_position`, `position_name`, `position_code`) VALUES (5, 'Left Wing-Back', 'LWB');
+INSERT INTO `positions` (`id_position`, `position_name`, `position_code`) VALUES (6, 'Right Wing-Back', 'RWB');
+INSERT INTO `positions` (`id_position`, `position_name`, `position_code`) VALUES (7, 'Defensive Midfielder', 'CDM');
+INSERT INTO `positions` (`id_position`, `position_name`, `position_code`) VALUES (8, 'Central Midfielder', 'CM');
+INSERT INTO `positions` (`id_position`, `position_name`, `position_code`) VALUES (9, 'Left Midfielder', 'LM');
+INSERT INTO `positions` (`id_position`, `position_name`, `position_code`) VALUES (10, 'Right Midfielder', 'RM');
+INSERT INTO `positions` (`id_position`, `position_name`, `position_code`) VALUES (11, 'Attacking Midfielder', 'CAM');
+INSERT INTO `positions` (`id_position`, `position_name`, `position_code`) VALUES (12, 'Left Winger', 'LW');
+INSERT INTO `positions` (`id_position`, `position_name`, `position_code`) VALUES (13, 'Right Winger', 'RW');
+INSERT INTO `positions` (`id_position`, `position_name`, `position_code`) VALUES (14, 'Second Striker', 'SS');
+INSERT INTO `positions` (`id_position`, `position_name`, `position_code`) VALUES (15, 'Striker', 'ST');

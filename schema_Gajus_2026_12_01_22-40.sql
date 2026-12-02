@@ -405,7 +405,7 @@ CREATE TABLE `transfers`  (
   `id_to_club` int UNSIGNED NULL DEFAULT NULL,
   `transfer_date` date NOT NULL,
   `transfer_fee` int UNSIGNED NULL DEFAULT NULL,
-  `transfer_type` enum('permanent','loan','loan_return','free') CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'permanent',
+  `transfer_type` enum('permanent','loan','free') CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'permanent',
   `loan_end_date` date NULL DEFAULT NULL,
   PRIMARY KEY (`id_transfer`) USING BTREE,
   INDEX `id_player`(`id_player` ASC) USING BTREE,
