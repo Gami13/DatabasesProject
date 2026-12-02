@@ -103,11 +103,7 @@ CREATE TABLE `comments`  (
   `creation_date` datetime NOT NULL,
   PRIMARY KEY (`id_comment`) USING BTREE,
   INDEX `id_user`(`id_user` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = DYNAMIC PARTITION BY SYSTEM_TIME (unix_timestamp(`row_end`))
-PARTITIONS 2
-(PARTITION `p_cur` ENGINE = InnoDB MAX_ROWS = 0 MIN_ROWS = 0 ,
-PARTITION `p_hist` ENGINE = InnoDB MAX_ROWS = 0 MIN_ROWS = 0 )
-;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Table structure for countries
@@ -320,7 +316,7 @@ CREATE TABLE `players_positions`  (
   `id_player` int UNSIGNED NOT NULL,
   `id_position` int UNSIGNED NOT NULL,
   `is_primary` tinyint(1) NOT NULL DEFAULT 0,
-  `primary_guard` int UNSIGNED GENERATED ALWAYS AS (case when `is_primary` = 1 then `id_player` else NULL end) VIRTUAL NULL,
+  `primary_guard` int UNSIGNED AS (case when `is_primary` = 1 then `id_player` else NULL end) VIRTUAL,
   PRIMARY KEY (`id_player`, `id_position`) USING BTREE,
   UNIQUE INDEX `uq_one_primary_position_per_player`(`primary_guard` ASC) USING BTREE,
   INDEX `id_position`(`id_position` ASC) USING BTREE,
@@ -832,6 +828,6 @@ FROM `players` AS p
 JOIN `goal_history` AS gh ON p.`id_player` = gh.`id_player`
 LEFT JOIN `countries` AS co ON p.`id_country` = co.`id_country`
 WHERE gh.`is_own_goal` = 0
-GROUP BY p.`id_player`, p.`name`, p.`surname`, co.`name_country`; ;
+GROUP BY p.`id_player`, p.`name`, p.`surname`, co.`name_country`;
 
 SET FOREIGN_KEY_CHECKS = 1;
